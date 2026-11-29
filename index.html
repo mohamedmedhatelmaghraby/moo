@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الأستاذ مدحت المغربي التعليمية</title>
+<style>
+:root{--primary:#0f766e;--ink:#1b2430;--muted:#667085;--bg:#f4f6f8;--card:#fff;--line:#e4e7ec;--danger:#c0262d;--soft:color-mix(in srgb,var(--primary) 10%,white);--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--primary)}
+.container{max-width:1000px;margin:0 auto;padding:16px}
+.narrow{max-width:440px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .container{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.brand{font-weight:800;font-size:1.05rem}
+.sp{flex:1}
+.btn{border:1px solid transparent;background:var(--primary);color:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.red{background:var(--danger)}
+.btn.sm{padding:4px 10px;font-size:.88rem;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.banner{background:var(--primary);color:#fff;padding:10px 16px;text-align:center;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+h1,h2,h3{line-height:1.3;margin:0 0 10px}
+h2{font-size:1.25rem}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.unit-h{display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:700;flex-wrap:wrap}
+.unit-h .t{flex:1;min-width:150px}
+.lesson{display:flex;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lesson .open{flex:1;min-width:160px;cursor:pointer;background:none;border:0;text-align:start;padding:0;font-weight:600}
+.lesson .open:hover{color:var(--primary)}
+.num{width:30px;height:30px;border-radius:8px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:700;flex:none;font-size:.9rem}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.empty{padding:12px 16px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.term h3{margin:0;padding:12px 16px;background:var(--soft);display:flex;align-items:center;gap:8px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--soft);color:var(--primary)}
+.pill.red{background:#fdecec;color:var(--danger)} .pill.gray{background:var(--line);color:var(--muted)}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;user-select:none}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block}
+.wm{position:absolute;pointer-events:none;color:rgba(255,255,255,.6);font-weight:700;text-shadow:0 0 3px #000;white-space:nowrap;z-index:5;transition:top 1.5s,left 1.5s;font-size:clamp(12px,2.2vw,20px)}
+.file{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.file:first-child{border-top:0}
+.back{position:fixed;inset:0;background:rgba(15,20,25,.55);display:grid;place-items:center;padding:14px;z-index:100}
+.modal{background:var(--card);border-radius:var(--r);width:min(760px,100%);max-height:92vh;overflow:auto;padding:20px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=password],input[type=url],input[type=date],input[type=color],select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+input[type=color]{height:42px;padding:4px}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;z-index:200;max-width:90vw}
+.toast.bad{background:var(--danger)}
+.note{background:var(--soft);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.err{background:#fdecec;border:1px solid #f3b4b6;color:var(--danger);border-radius:10px;padding:10px 14px;margin:10px 0}
+.hide{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{background:var(--bg);white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.progress div{height:100%;background:var(--primary);width:0}
+details summary{cursor:pointer;color:var(--muted)}
+.strike{border:3px solid var(--danger);text-align:center}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="root"><div class="loading">جارٍ التحميل…</div></div>
+
+<script>
+'use strict';
+// ═════════ الإعداد: ربط قاعدة البيانات (Supabase) ═════════
+const CFG = { url: 'https://womdyjlafaruitlzeshg.supabase.co', key: 'sb_publishable_KY1liZXiV7lfdyexvCckdg_ZobXs5Qa' };
+
+const GRADES = { 9: 'الصف التاسع', 10: 'الصف العاشر', 11: 'الصف الحادي عشر', 12: 'الصف الثاني عشر' };
+const TRACKS = { general: 'المسار العام', advanced: 'المسار المتقدم' };
+const TERMS = { 1: 'الترم الأول', 2: 'الترم الثاني', 3: 'الترم الثالث' };
+const courseName = (id) => { const [g, t] = String(id).split('-'); return `${GRADES[g]} — ${TRACKS[t]}`; };
+const MAX_UPLOAD = 50 * 1048576;
+
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+function deviceId() {
+  let id = store.get('m_device');
+  if (!id || id.length < 16) { const a = new Uint8Array(20); crypto.getRandomValues(a); id = [...a].map((b) => b.toString(16).padStart(2, '0')).join(''); store.set('m_device', id); }
+  return id;
+}
+function deviceLabel() {
+  const ua = navigator.userAgent;
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : 'جهاز';
+  const br = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'متصفح';
+  return `${os} — ${br}`;
+}
+
+function headers(extra = {}) {
+  const hd = { apikey: CFG.key, ...extra };
+  if (CFG.key.startsWith('eyJ')) hd.Authorization = `Bearer ${CFG.key}`;
+  return hd;
+}
+async function rpc(fn, args = {}) {
+  let r;
+  try { r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(args) }); }
+  catch { throw Object.assign(new Error('تعذر الاتصال بالإنترنت. تأكد من اتصالك وحاول مرة أخرى.'), { net: true }); }
+  const text = await r.text();
+  let data = null; try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!r.ok) throw Object.assign(new Error(data?.message || `حدث خطأ (${r.status})`), { auth: data?.hint === 'AUTH' });
+  if (data && typeof data === 'object' && data.error) throw new Error(data.error);
+  return data;
+}
+
+// ═════════ أدوات الواجهة ═════════
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
+function toast(m, bad) { document.querySelector('.toast')?.remove(); const t = h('div', { class: `toast ${bad ? 'bad' : ''}` }, m); document.body.append(t); setTimeout(() => t.remove(), 3800); }
+let wmTimer = null;
+function modal(...content) {
+  const box = h('div', { class: 'modal' }, ...content);
+  const back = h('div', { class: 'back' }, box);
+  const close = () => { back.remove(); clearInterval(wmTimer); };
+  back.addEventListener('mousedown', (e) => { if (e.target === back && !box.classList.contains('strike')) close(); });
+  document.body.append(back);
+  return { close, box };
+}
+const closeModals = () => { document.querySelectorAll('.back').forEach((b) => b.replaceWith()); clearInterval(wmTimer); };
+const fmtDate = (d) => d ? new Date(d).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+async function act(fn, ok) {
+  try { const r = await fn(); if (ok) toast(ok); return r ?? true; }
+  catch (e) { if (e.auth) { logout(e.message); return null; } toast(e.message, true); return null; }
+}
+function copyText(text) { (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => toast('تم النسخ ✅')).catch(() => prompt('انسخ النص:', text)); }
+
+// ═════════ الفيديو والملفات ═════════
+function isDirectVideo(url) { return /\/storage\/v1\/object\/public\//.test(url) || /\.(mp4|webm|m4v|mov)(\?|$)/i.test(url); }
+function embedUrl(url) {
+  let m;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/))) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1`, open: `https://www.youtube.com/watch?v=${m[1]}` };
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/))) return { src: `https://player.vimeo.com/video/${m[1]}${m[2] ? `?h=${m[2]}` : ''}`, open: url };
+  if ((m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/))) return { src: `https://drive.google.com/file/d/${m[1]}/preview`, open: url };
+  return { src: url, open: url };
+}
+function videoBox(url, wmText) {
+  if (!url) return h('div', { class: 'note' }, 'لا يوجد فيديو لهذا الدرس.');
+  let inner, open = null;
+  if (isDirectVideo(url)) inner = h('video', { src: url, controls: true, controlslist: 'nodownload', disablepictureinpicture: true, playsinline: true, preload: 'metadata' });
+  else { const e = embedUrl(url); inner = h('iframe', { src: e.src, allow: 'autoplay; fullscreen; encrypted-media', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }); open = e.open; }
+  const box = h('div', { class: 'video', oncontextmenu: (e) => e.preventDefault() }, inner);
+  if (wmText) {
+    const wm = h('div', { class: 'wm' }, wmText);
+    box.append(wm);
+    const mv = () => { wm.style.top = `${5 + Math.random() * 80}%`; wm.style.left = `${3 + Math.random() * 60}%`; };
+    mv(); clearInterval(wmTimer); wmTimer = setInterval(() => { mv(); checkWatermark(box, wm, wmText); }, 3000);
+  }
+  return h('div', {}, box, open ? h('div', { class: 'small muted', style: 'margin-top:6px' }, 'إذا لم يظهر الفيديو: ', h('a', { href: open, target: '_blank', rel: 'noopener' }, 'اضغط هنا لفتحه')) : null);
+}
+function uploadFile(file, onProgress) {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const ticket = await rpc('t_upload_ticket', { p_token: T.token });
+      const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'bin';
+      const path = `u/${ticket}/${Date.now()}.${ext}`;
+      const x = new XMLHttpRequest();
+      x.open('POST', `${CFG.url}/storage/v1/object/media/${path}`);
+      for (const [k, v] of Object.entries(headers({ 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }))) x.setRequestHeader(k, v);
+      x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+      x.onload = () => {
+        if (x.status < 300) resolve(`${CFG.url}/storage/v1/object/public/media/${path}`);
+        else { let m = ''; try { m = JSON.parse(x.responseText).message; } catch {} reject(new Error(`فشل الرفع: ${m || x.status}`)); }
+      };
+      x.onerror = () => reject(new Error('انقطع الاتصال أثناء الرفع'));
+      x.send(file);
+    } catch (e) { reject(e); }
+  });
+}
+function lessonModal(L, wmText) {
+  modal(h('h2', {}, L.title), videoBox(L.video_url, wmText),
+    L.description ? h('p', { style: 'white-space:pre-wrap' }, L.description) : null,
+    (L.files || []).length ? h('div', { class: 'card', style: 'margin-top:12px' }, h('h3', {}, 'ملفات الدرس'),
+      L.files.map((f) => h('div', { class: 'file' }, h('span', {}, '📎'), h('span', { style: 'flex:1;overflow-wrap:anywhere' }, f.name), h('a', { class: 'btn sm', href: f.url, target: '_blank', rel: 'noopener' }, 'فتح')))) : null,
+    h('div', { class: 'acts' }, h('button', { class: 'btn sec', onclick: closeModals }, 'إغلاق')));
+}
+
+// ═════════ الحالة ═════════
+let SITE = { site_name: 'منصة الأستاذ مدحت المغربي التعليمية', welcome: '', color: '#0f766e', whatsapp: '' };
+const T = { token: store.get('mt_token'), data: null, tab: 'lessons', course: '12-general' };
+const S = { token: store.get('ms_token'), data: null, version: null, poll: null };
+const root = () => document.getElementById('root');
+function paint(...nodes) {
+  document.documentElement.style.setProperty('--primary', SITE.color || '#0f766e');
+  document.title = SITE.site_name;
+  const y = window.scrollY;
+  root().replaceChildren(...nodes.flat(Infinity).filter(Boolean));
+  window.scrollTo(0, y);
+}
+function header(...extra) {
+  return [h('header', {}, h('div', { class: 'container' }, h('div', { class: 'logo' }, 'م'), h('div', { class: 'brand' }, SITE.site_name), h('div', { class: 'sp' }), extra)),
+    SITE.announcement ? h('div', { class: 'banner' }, '📢 ', SITE.announcement) : null];
+}
+function logout(msg) {
+  if (T.token) rpc('logout', { p_token: T.token }).catch(() => {});
+  if (S.token) rpc('logout', { p_token: S.token }).catch(() => {});
+  T.token = null; S.token = null; T.data = null; S.data = null;
+  store.del('mt_token'); store.del('ms_token');
+  clearInterval(S.poll); closeModals();
+  loginScreen(msg);
+}
+
+// ═════════ تسجيل الدخول ═════════
+function loginScreen(msg) {
+  let role = 'student';
+  const u = h('input', { type: 'text', autocapitalize: 'none', dir: 'ltr', autocomplete: 'username' });
+  const p = h('input', { type: 'password', dir: 'ltr', autocomplete: 'current-password' });
+  const err = h('div', { class: msg ? 'err' : 'err hide' }, msg || '');
+  const title = h('h2', {});
+  const btn = h('button', { class: 'btn', style: 'width:100%;margin-top:16px' }, 'دخول');
+  const tabs = h('div', { class: 'tabs', style: 'justify-content:center' });
+  const setRole = (r) => { role = r; title.textContent = r === 'teacher' ? 'دخول المعلم' : 'دخول الطالب'; [...tabs.children].forEach((b) => b.classList.toggle('on', b.dataset.r === r)); };
+  tabs.append(h('button', { 'data-r': 'student', type: 'button', onclick: () => setRole('student') }, '👨‍🎓 دخول الطالب'), h('button', { 'data-r': 'teacher', type: 'button', onclick: () => setRole('teacher') }, '👨‍🏫 دخول المعلم'));
+  setRole('student');
+  const go = async (e) => {
+    e.preventDefault();
+    err.classList.add('hide'); btn.disabled = true;
+    try {
+      if (role === 'teacher') {
+        const r = await rpc('teacher_login', { p_username: u.value, p_password: p.value });
+        T.token = r.token; store.set('mt_token', r.token); await teacherLoad();
+      } else {
+        const r = await rpc('student_login', { p_username: u.value, p_password: p.value, p_device: deviceId(), p_label: deviceLabel() });
+        S.token = r.token; store.set('ms_token', r.token); await studentLoad();
+      }
+    } catch (ex) { err.textContent = ex.message; err.classList.remove('hide'); }
+    btn.disabled = false;
+  };
+  paint(h('main', { class: 'container narrow', style: 'padding-top:7vh' },
+    h('div', { style: 'text-align:center;margin-bottom:14px' }, h('div', { class: 'logo', style: 'margin:auto;width:56px;height:56px;font-size:1.4rem' }, 'م'),
+      h('h1', { style: 'margin-top:10px;font-size:1.4rem' }, SITE.site_name), SITE.welcome ? h('p', { class: 'muted' }, SITE.welcome) : null),
+    tabs, h('form', { class: 'card', onsubmit: go }, title, err, h('label', {}, 'اسم المستخدم'), u, h('label', {}, 'كلمة المرور'), p, btn),
+    SITE.whatsapp ? h('p', { class: 'small', style: 'text-align:center' }, 'للتواصل: ', h('a', { href: `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`, target: '_blank', rel: 'noopener' }, `واتساب ${SITE.whatsapp}`)) : null));
+}
+
+// ═════════ الطالب ═════════
+async function studentLoad() {
+  try { S.data = await rpc('s_state', { p_token: S.token, p_device: deviceId() }); }
+  catch (e) { if (e.auth) return logout(e.message); if (e.net && S.data) return; throw e; }
+  SITE = { ...SITE, ...S.data.settings };
+  S.version = S.data.settings.version;
+  studentScreen();
+  if (S.data.pending_strike) strikeModal(S.data.pending_strike, null);
+  clearInterval(S.poll);
+  S.poll = setInterval(async () => {
+    try {
+      const v = await rpc('s_poll', { p_token: S.token, p_device: deviceId() });
+      if (v !== S.version) { await studentLoad(); toast('🔄 تم تحديث المحتوى'); }
+    } catch (e) { if (e.auth) logout(e.message); }
+  }, 15000);
+}
+function lessonsList(list, isReview, opts) {
+  if (!list.length) return h('div', { class: 'empty' }, isReview ? 'لم تُضف مراجعة بعد' : 'لا توجد دروس بعد');
+  return list.map((L, i) => h('div', { class: 'lesson' },
+    h('span', { class: 'num' }, String(i + 1)),
+    h('button', { class: 'open', onclick: () => opts.open(L) }, L.title),
+    opts.teacher && !L.published ? h('span', { class: 'pill gray' }, 'مخفي') : null,
+    h('span', { class: 'small muted' }, [L.video_url ? '🎬' : '', (L.files || []).length ? `📎 ${L.files.length}` : ''].join(' ')),
+    opts.teacher ? [h('button', { class: 'btn sec sm', onclick: () => reorder('lesson', list, i, -1) }, '▲'), h('button', { class: 'btn sec sm', onclick: () => reorder('lesson', list, i, 1) }, '▼'),
+      h('button', { class: 'btn sm', onclick: () => editLesson(L, {}) }, 'تعديل')] : null));
+}
+function courseContent(units, lessons, opts) {
+  const sorted = (a) => [...a].sort((x, y) => x.pos - y.pos || x.id - y.id);
+  const us = sorted(units);
+  return [
+    h('h2', {}, opts.teacher ? '٣) الوحدات والدروس' : 'الوحدات والدروس'),
+    opts.teacher ? h('form', { class: 'row', style: 'margin-bottom:12px', onsubmit: async (e) => {
+      e.preventDefault();
+      const t = e.target.elements.t.value.trim();
+      if (t && await act(() => rpc('t_save_unit', { p_token: T.token, p_id: null, p_course: T.course, p_title: t }), 'تمت إضافة الوحدة ✅')) teacherLoad();
+    } }, h('input', { type: 'text', name: 't', placeholder: 'اسم وحدة جديدة… مثال: الوحدة الأولى: الخلية' }), h('div', { style: 'flex:0 0 auto' }, h('button', { class: 'btn' }, '+ إضافة وحدة'))) : null,
+    us.length ? us.map((U, i) => h('div', { class: 'unit' },
+      h('div', { class: 'unit-h' }, h('span', { class: 't' }, `📘 ${U.title}`),
+        opts.teacher ? [h('button', { class: 'btn sec sm', onclick: () => reorder('unit', us, i, -1) }, '▲'), h('button', { class: 'btn sec sm', onclick: () => reorder('unit', us, i, 1) }, '▼'),
+          h('button', { class: 'btn sec sm', onclick: async () => { const t = prompt('اسم الوحدة', U.title); if (t && await act(() => rpc('t_save_unit', { p_token: T.token, p_id: U.id, p_course: T.course, p_title: t }), 'تم ✅')) teacherLoad(); } }, 'تعديل الاسم'),
+          h('button', { class: 'btn sec sm', onclick: async () => { if (confirm(`حذف الوحدة «${U.title}» وكل دروسها؟`) && await act(() => rpc('t_delete', { p_token: T.token, p_kind: 'unit', p_id: U.id }), 'تم الحذف')) teacherLoad(); } }, 'حذف'),
+          h('button', { class: 'btn sm', onclick: () => editLesson(null, { unit_id: U.id }) }, '+ إضافة درس')] : null),
+      lessonsList(sorted(lessons.filter((l) => l.unit_id === U.id)), false, opts))) : h('div', { class: 'card muted' }, opts.teacher ? 'لا توجد وحدات بعد — اكتب اسم وحدة واضغط «إضافة وحدة».' : 'لم يُضف الأستاذ دروساً بعد.'),
+    h('h2', { style: 'margin-top:20px' }, opts.teacher ? '٤) مراجعات الهيكل' : 'مراجعات الهيكل'),
+    h('div', { class: 'grid3' }, [1, 2, 3].map((t) => h('div', { class: 'unit term' },
+      h('h3', {}, h('span', { style: 'flex:1' }, TERMS[t]), opts.teacher ? h('button', { class: 'btn sm', onclick: () => editLesson(null, { term: t }) }, '+ مراجعة') : null),
+      lessonsList(sorted(lessons.filter((l) => !l.unit_id && l.term === t)), true, opts)))),
+  ];
+}
+function studentScreen() {
+  const d = S.data, me = d.me;
+  const wm = `${me.full_name || me.username} • ${me.username}`;
+  paint(header(h('button', { class: 'btn sec sm', onclick: () => logout() }, 'خروج')),
+    h('main', { class: 'container' },
+      h('div', { class: 'card' }, h('h2', {}, `أهلاً ${me.full_name || me.username} 👋`), h('span', { class: 'pill' }, courseName(`${me.grade}-${me.track}`)),
+        SITE.welcome ? h('p', { class: 'muted', style: 'margin:8px 0 0' }, SITE.welcome) : null),
+      courseContent(d.units, d.lessons, { teacher: false, open: (L) => lessonModal(L, wm) })));
+}
+let reporting = false;
+async function report(type) {
+  if (!S.token || reporting) return;
+  reporting = true;
+  closeModals();
+  try {
+    const r = await rpc('s_report', { p_token: S.token, p_device: deviceId(), p_type: type, p_lesson: null });
+    if (r.action === 'suspended') logout(r.message); else strikeModal(r.strike, r.message);
+  } catch (e) { if (e.auth) logout(e.message); }
+  reporting = false;
+}
+function checkWatermark(box, wm, text) {
+  if (!S.token) return;
+  const cs = getComputedStyle(wm);
+  if (!box.contains(wm) || cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) < 0.5 || wm.textContent !== text) report('watermark_tamper');
+}
+function strikeModal(n, message) {
+  const m = modal(h('div', { style: 'font-size:3rem' }, n >= 2 ? '🚨' : '⚠️'), h('h2', {}, n >= 2 ? 'تم إبلاغ الأستاذ' : 'تحذير قبل الطرد'),
+    h('p', {}, message || (n >= 2 ? 'تم رصد محاولة غير مسموحة للمرة الثانية وتم إبلاغ الأستاذ. أي محاولة أخرى قد تؤدي إلى طرد حسابك.' : 'تم رصد محاولة لنقل أو تصوير الفيديو. في المرة القادمة سيتم إبلاغ الأستاذ فوراً وقد يتم طرد حسابك.')),
+    h('p', { class: 'small muted' }, 'الفيديو يحمل اسمك، وأي نسخة مسربة تكشف صاحب الحساب.'),
+    h('div', { class: 'acts', style: 'justify-content:center' }, h('button', { class: 'btn red', onclick: async () => { await rpc('s_ack', { p_token: S.token, p_device: deviceId() }).catch(() => {}); m.close(); } }, 'فهمت، وأتعهد بعدم التكرار')));
+  m.box.classList.add('strike');
+}
+document.addEventListener('keyup', (e) => { if (S.token && e.key === 'PrintScreen') report('screenshot_key'); });
+document.addEventListener('keydown', (e) => { if (S.token && e.metaKey && e.shiftKey && ['3', '4', '5', 's', 'S'].includes(e.key)) report('screenshot_key'); });
+
+// ═════════ المعلم ═════════
+async function teacherLoad() {
+  try { T.data = await rpc('t_state', { p_token: T.token }); }
+  catch (e) { if (e.auth) return logout(e.message); throw e; }
+  SITE = { ...SITE, ...T.data.settings };
+  teacherScreen();
+}
+async function reorder(kind, list, i, d) {
+  const j = i + d; if (j < 0 || j >= list.length) return;
+  const ids = list.map((x) => x.id); [ids[i], ids[j]] = [ids[j], ids[i]];
+  if (await act(() => rpc('t_reorder', { p_token: T.token, p_kind: kind, p_ids: ids }))) teacherLoad();
+}
+function teacherScreen() {
+  const nav = h('div', { class: 'tabs' }, [['lessons', '📚 الدروس والمراجعات'], ['students', '👨‍🎓 الطلاب'], ['violations', '🚨 المخالفات والسجل'], ['settings', '⚙️ الإعدادات']].map(([k, t]) =>
+    h('button', { class: T.tab === k ? 'on' : '', onclick: () => { T.tab = k; teacherScreen(); teacherLoad().catch(() => {}); } }, t)));
+  const body = T.tab === 'lessons' ? lessonsTab() : T.tab === 'students' ? studentsTab() : T.tab === 'violations' ? violationsTab() : settingsTab();
+  paint(header(h('button', { class: 'btn sec sm', onclick: () => teacherLoad().then(() => toast('تم التحديث')) }, '🔄'), h('button', { class: 'btn sec sm', onclick: () => logout() }, 'خروج')),
+    h('main', { class: 'container' },
+      h('div', { class: 'note small' }, '👨‍🏫 ', h('b', {}, 'أنت في حساب المعلم. '), 'كل ما تضيفه أو تعدله يُحفظ فوراً على الإنترنت ويظهر عند الطلاب تلقائياً. أرسل هذا الملف لطلابك مرة واحدة فقط مع اسم المستخدم وكلمة المرور.'),
+      nav, body));
+}
+function lessonsTab() {
+  const [g, t] = T.course.split('-');
+  return [h('div', { class: 'card' },
+    h('div', { class: 'small muted' }, '١) اختر الصف'),
+    h('div', { class: 'tabs' }, [9, 10, 11, 12].map((x) => h('button', { class: String(x) === g ? 'on' : '', onclick: () => { T.course = `${x}-${t}`; teacherScreen(); } }, GRADES[x]))),
+    h('div', { class: 'small muted' }, '٢) اختر المسار'),
+    h('div', { class: 'tabs', style: 'margin-bottom:0' }, ['general', 'advanced'].map((x) => h('button', { class: x === t ? 'on' : '', onclick: () => { T.course = `${g}-${x}`; teacherScreen(); } }, TRACKS[x])))),
+  courseContent(T.data.units.filter((u) => u.course === T.course), T.data.lessons.filter((l) => l.course === T.course), { teacher: true, open: (L) => lessonModal(L, null) })];
+}
+
+function editLesson(L, where) {
+  const isNew = !L;
+  const draft = L ? { ...L, files: [...(L.files || [])] } : { id: null, title: '', description: '', video_url: '', files: [], published: true, unit_id: where.unit_id || null, term: where.term || null };
+  const title = h('input', { type: 'text', value: draft.title, placeholder: draft.term ? 'مثال: مراجعة الوحدة الأولى' : 'مثال: الدرس الأول — تركيب الخلية' });
+  const desc = h('textarea', { placeholder: 'اختياري: شرح يظهر للطالب' }, draft.description);
+  const published = h('input', { type: 'checkbox', checked: draft.published });
+  const link = h('input', { type: 'url', dir: 'ltr', placeholder: 'https://youtu.be/... أو رابط Google Drive', value: isDirectVideo(draft.video_url) ? '' : draft.video_url });
+  const vStatus = h('div', {});
+  const vProg = h('div', { class: 'progress hide' }, h('div'));
+  const showV = () => vStatus.replaceChildren(draft.video_url ? h('div', { class: 'note' }, isDirectVideo(draft.video_url) ? '✅ تم رفع الفيديو' : '✅ تمت إضافة رابط الفيديو', ' ', h('button', { class: 'btn sec sm', type: 'button', onclick: () => { draft.video_url = ''; link.value = ''; showV(); } }, 'إزالة')) : h('div', { class: 'small muted' }, 'لا يوجد فيديو بعد.'));
+  showV();
+  link.oninput = () => { draft.video_url = link.value.trim(); showV(); };
+  const vInput = h('input', { type: 'file', accept: 'video/*', class: 'hide' });
+  vInput.onchange = async () => {
+    const f = vInput.files[0]; vInput.value = ''; if (!f) return;
+    if (f.size > MAX_UPLOAD) { alert(`حجم الفيديو ${(f.size / 1048576).toFixed(0)} ميجابايت، والحد المجاني 50 ميجابايت.\n\nارفعه على يوتيوب كـ «غير مدرج» (Unlisted) أو على Google Drive، وضع الرابط في خانة «رابط الفيديو».`); return; }
+    vProg.classList.remove('hide'); saveBtn.disabled = true;
+    try { draft.video_url = await uploadFile(f, (p) => { vProg.firstChild.style.width = `${Math.round(p * 100)}%`; }); link.value = ''; toast('تم رفع الفيديو ✅'); }
+    catch (e) { toast(e.message, true); }
+    vProg.classList.add('hide'); saveBtn.disabled = false; showV();
+  };
+  const filesBox = h('div', {});
+  const renderFiles = () => filesBox.replaceChildren(...(draft.files.length ? draft.files.map((f, i) => h('div', { class: 'file' }, h('span', {}, '📎'), h('span', { style: 'flex:1;overflow-wrap:anywhere' }, f.name),
+    h('button', { class: 'btn red sm', type: 'button', onclick: () => { draft.files.splice(i, 1); renderFiles(); } }, 'حذف'))) : [h('div', { class: 'small muted' }, 'لا توجد ملفات.')]));
+  renderFiles();
+  const fProg = h('div', { class: 'progress hide' }, h('div'));
+  const fInput = h('input', { type: 'file', multiple: true, class: 'hide' });
+  fInput.onchange = async () => {
+    const files = [...fInput.files]; fInput.value = '';
+    saveBtn.disabled = true;
+    for (const f of files) {
+      if (f.size > MAX_UPLOAD) { alert(`الملف «${f.name}» أكبر من 50 ميجابايت.`); continue; }
+      fProg.classList.remove('hide');
+      try { draft.files.push({ name: f.name, url: await uploadFile(f, (p) => { fProg.firstChild.style.width = `${Math.round(p * 100)}%`; }) }); renderFiles(); }
+      catch (e) { toast(e.message, true); }
+    }
+    fProg.classList.add('hide'); saveBtn.disabled = false;
+  };
+  const fName = h('input', { type: 'text', placeholder: 'اسم الملف' });
+  const fUrl = h('input', { type: 'url', dir: 'ltr', placeholder: 'رابط الملف' });
+  const saveBtn = h('button', { class: 'btn', onclick: async () => {
+    if (!title.value.trim()) return alert('اكتب اسم الدرس');
+    saveBtn.disabled = true;
+    const ok = await act(() => rpc('t_save_lesson', { p_token: T.token, p_id: draft.id, p_course: draft.course || T.course, p_unit_id: draft.unit_id, p_term: draft.term,
+      p_title: title.value.trim(), p_description: desc.value, p_video: draft.video_url || '', p_files: draft.files, p_published: published.checked }), 'تم الحفظ ✅ — ظهر عند الطلاب');
+    saveBtn.disabled = false;
+    if (ok) { m.close(); teacherLoad(); }
+  } }, 'حفظ الدرس');
+  const m = modal(
+    h('h2', {}, isNew ? (draft.term ? `مراجعة جديدة — ${TERMS[draft.term]}` : 'درس جديد') : 'تعديل الدرس'),
+    h('label', {}, '١) اسم الدرس'), title,
+    h('label', {}, '٢) الفيديو'), vStatus, vProg, vInput,
+    h('div', { class: 'acts', style: 'margin-top:4px' }, h('button', { class: 'btn', type: 'button', onclick: () => vInput.click() }, '🎬 رفع فيديو من جهازي (حتى 50 م.ب)')),
+    h('label', { class: 'small' }, 'أو رابط فيديو (يوتيوب «غير مدرج» أو Google Drive) — للفيديوهات الكبيرة'), link,
+    h('label', {}, '٣) ملفات الدرس'), filesBox, fProg, fInput,
+    h('div', { class: 'acts', style: 'margin-top:4px' }, h('button', { class: 'btn sec', type: 'button', onclick: () => fInput.click() }, '📎 رفع ملفات من جهازي')),
+    h('details', { style: 'margin-top:8px' }, h('summary', {}, 'أو أضف ملفاً كرابط'),
+      h('div', { class: 'row', style: 'align-items:end' }, fName, fUrl, h('div', { style: 'flex:0 0 auto' }, h('button', { class: 'btn sec', type: 'button', onclick: () => {
+        if (!fUrl.value.trim()) return; draft.files.push({ name: fName.value.trim() || 'ملف', url: fUrl.value.trim() }); fName.value = ''; fUrl.value = ''; renderFiles();
+      } }, 'إضافة')))),
+    h('details', { style: 'margin-top:8px' }, h('summary', {}, 'خيارات إضافية (وصف الدرس، إخفاء الدرس)'), desc, h('label', { class: 'small' }, published, ' الدرس ظاهر للطلاب')),
+    h('div', { class: 'acts' }, saveBtn,
+      !isNew ? h('button', { class: 'btn red', onclick: async () => { if (confirm(`حذف «${L.title}»؟`) && await act(() => rpc('t_delete', { p_token: T.token, p_kind: 'lesson', p_id: L.id }), 'تم الحذف')) { m.close(); teacherLoad(); } } }, 'حذف الدرس') : null,
+      h('button', { class: 'btn sec', onclick: () => m.close() }, 'إلغاء')));
+}
+
+function studentForm(s) {
+  const isNew = !s;
+  const f = {
+    name: h('input', { type: 'text', value: s?.full_name || '', placeholder: 'مثال: أحمد علي' }),
+    username: h('input', { type: 'text', dir: 'ltr', autocapitalize: 'none', value: s?.username || '', placeholder: 'ahmed.ali' }),
+    password: h('input', { type: 'text', dir: 'ltr', placeholder: isNew ? '' : 'اتركها فارغة إذا لا تريد تغييرها' }),
+    grade: h('select', {}, [9, 10, 11, 12].map((x) => h('option', { value: x, selected: x === (s?.grade || 12) }, GRADES[x]))),
+    track: h('select', {}, ['general', 'advanced'].map((x) => h('option', { value: x, selected: x === (s?.track || 'general') }, TRACKS[x]))),
+    expires: h('input', { type: 'date', value: s?.expires || '' }),
+  };
+  const gen = () => { const a = new Uint32Array(2); crypto.getRandomValues(a); f.password.value = 'Bio' + [...a].map((x) => x.toString(36)).join('').slice(0, 6); };
+  if (isNew) gen();
+  const err = h('div', { class: 'err hide' });
+  const btn = h('button', { class: 'btn' }, isNew ? 'إضافة الطالب' : 'حفظ');
+  const m = modal(h('form', { onsubmit: async (e) => {
+    e.preventDefault(); err.classList.add('hide'); btn.disabled = true;
+    try {
+      await rpc('t_save_student', { p_token: T.token, p_id: s?.id ?? null, p_username: f.username.value, p_password: f.password.value, p_name: f.name.value.trim(),
+        p_grade: Number(f.grade.value), p_track: f.track.value, p_active: s ? s.active : true, p_expires: f.expires.value || null });
+      m.close(); await teacherLoad();
+      if (f.password.value) {
+        const msg = `أهلاً ${f.name.value.trim()} 👋\nهذه بيانات دخولك على ${SITE.site_name}:\nاسم المستخدم: ${f.username.value.trim().toLowerCase()}\nكلمة المرور: ${f.password.value}\n\nافتح ملف المنصة المرفق واختر «دخول الطالب».\nملاحظة: الحساب يعمل على جهاز واحد فقط (أول جهاز تدخل منه).`;
+        modal(h('h2', {}, isNew ? '✅ تمت إضافة الطالب' : '✅ تم الحفظ'), h('p', {}, 'انسخ الرسالة وأرسلها للطالب على واتساب مع ملف المنصة:'),
+          h('div', { class: 'card', style: 'white-space:pre-wrap' }, msg), h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => copyText(msg) }, '📋 نسخ الرسالة'), h('button', { class: 'btn sec', onclick: closeModals }, 'إغلاق')));
+      } else toast('تم الحفظ ✅');
+    } catch (ex) { if (ex.auth) return logout(ex.message); err.textContent = ex.message; err.classList.remove('hide'); }
+    btn.disabled = false;
+  } },
+  h('h2', {}, isNew ? 'إضافة طالب جديد' : `تعديل: ${s.full_name}`), err,
+  h('label', {}, 'اسم الطالب'), f.name,
+  h('div', { class: 'row' }, h('div', {}, h('label', {}, 'اسم المستخدم (إنجليزي)'), f.username), h('div', {}, h('label', {}, 'كلمة المرور ', h('button', { type: 'button', class: 'btn sec sm', onclick: gen }, 'توليد')), f.password)),
+  h('div', { class: 'row' }, h('div', {}, h('label', {}, 'الصف'), f.grade), h('div', {}, h('label', {}, 'المسار'), f.track)),
+  h('details', { style: 'margin-top:8px' }, h('summary', {}, 'اختياري: تاريخ انتهاء الاشتراك'), f.expires),
+  h('div', { class: 'acts' }, btn, h('button', { class: 'btn sec', type: 'button', onclick: () => m.close() }, 'إلغاء'))));
+}
+function studentsTab() {
+  const list = T.data.students;
+  const sAct = (s, a, ok) => async () => { if (await act(() => rpc('t_student_action', { p_token: T.token, p_id: s.id, p_action: a }), ok)) teacherLoad(); };
+  return [
+    h('div', { class: 'row', style: 'align-items:center;margin-bottom:10px' }, h('h3', { style: 'margin:0' }, `الطلاب (${list.length})`), h('div', { style: 'flex:0 0 auto' }, h('button', { class: 'btn', onclick: () => studentForm(null) }, '+ إضافة طالب'))),
+    list.length ? h('div', { class: 'tw' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['الاسم', 'اسم المستخدم', 'الصف والمسار', 'الجهاز', 'الحالة', ''].map((x) => h('th', {}, x)))),
+      h('tbody', {}, list.map((s) => h('tr', {},
+        h('td', {}, s.full_name, s.strikes ? h('span', { class: 'pill red', style: 'margin-inline-start:6px' }, `${s.strikes} مخالفة`) : null),
+        h('td', { dir: 'ltr', style: 'text-align:right' }, s.username),
+        h('td', { class: 'small' }, courseName(`${s.grade}-${s.track}`)),
+        h('td', { class: 'small' }, s.device_label || h('span', { class: 'muted' }, 'لم يدخل بعد')),
+        h('td', {}, !s.active ? h('span', { class: 'pill red' }, 'موقوف') : s.expires && s.expires < new Date().toISOString().slice(0, 10) ? h('span', { class: 'pill red' }, 'منتهي') : h('span', { class: 'pill' }, 'فعال')),
+        h('td', {}, h('div', { style: 'display:flex;gap:4px;flex-wrap:wrap' },
+          h('button', { class: 'btn sec sm', onclick: () => studentForm(s) }, 'تعديل'),
+          s.device_label ? h('button', { class: 'btn sec sm', onclick: () => { if (confirm(`فك ارتباط جهاز ${s.full_name}؟ سيتمكن من الدخول من جهاز جديد.`)) sAct(s, 'unbind', 'تم فك الارتباط ✅')(); } }, 'فك الجهاز') : null,
+          h('button', { class: 'btn sec sm', onclick: async () => { if (await act(() => rpc('t_save_student', { p_token: T.token, p_id: s.id, p_username: s.username, p_password: '', p_name: s.full_name, p_grade: s.grade, p_track: s.track, p_active: !s.active, p_expires: s.expires }), s.active ? 'تم إيقاف الحساب' : 'تم تفعيل الحساب')) teacherLoad(); } }, s.active ? 'إيقاف' : 'تفعيل'),
+          s.strikes ? h('button', { class: 'btn sec sm', onclick: sAct(s, 'clear', 'تم تصفير المخالفات') }, 'تصفير المخالفات') : null,
+          h('button', { class: 'btn red sm', onclick: () => { if (confirm(`حذف الطالب ${s.full_name} نهائياً؟`)) sAct(s, 'delete', 'تم الحذف')(); } }, 'حذف')))))))) : h('div', { class: 'card muted' }, 'لم تُضف طلاباً بعد. اضغط «+ إضافة طالب».')];
+}
+function violationsTab() {
+  const v = T.data.violations, log = T.data.log;
+  const typeAr = { watermark_tamper: 'التلاعب بالعلامة المائية', screenshot_key: 'محاولة تصوير الشاشة', screen_capture: 'محاولة تسجيل الشاشة', devtools: 'أدوات المطور' };
+  return [h('h3', {}, '🚨 مخالفات الفيديو'),
+    h('p', { class: 'small muted' }, 'المخالفة الأولى: تحذير للطالب. الثانية: رسالة واتساب لرقمك (فعّلها من الإعدادات).'),
+    v.length ? h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['الوقت', 'الطالب', 'رقم المخالفة', 'النوع', 'التنبيه'].map((x) => h('th', {}, x)))),
+      h('tbody', {}, v.map((x) => h('tr', {}, h('td', { class: 'small' }, fmtDate(x.at)), h('td', {}, x.full_name), h('td', {}, h('span', { class: `pill ${x.strike_no >= 2 ? 'red' : ''}` }, String(x.strike_no))),
+        h('td', {}, typeAr[x.type] || x.type), h('td', { class: 'small' }, x.notified || '—')))))) : h('div', { class: 'card muted' }, 'لا توجد مخالفات.'),
+    h('h3', { style: 'margin-top:20px' }, '🔐 سجل الدخول'),
+    h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['الوقت', 'النوع', 'اسم المستخدم', 'النتيجة', 'الجهاز'].map((x) => h('th', {}, x)))),
+      h('tbody', {}, log.map((x) => h('tr', {}, h('td', { class: 'small' }, fmtDate(x.at)), h('td', { class: 'small' }, x.kind === 'teacher' ? 'معلم' : 'طالب'),
+        h('td', { dir: 'ltr', style: 'text-align:right' }, x.username), h('td', {}, h('span', { class: `pill ${x.ok ? '' : 'red'}` }, x.reason)), h('td', { class: 'small' }, x.device_label || '—'))))))];
+}
+function settingsTab() {
+  const st = T.data.settings;
+  const inp = (k, a = {}) => h('input', { type: 'text', value: st[k] || '', ...a });
+  const f = { site_name: inp('site_name'), teacher_name: inp('teacher_name'), welcome: h('textarea', {}, st.welcome || ''), color: h('input', { type: 'color', value: st.color || '#0f766e' }),
+    whatsapp: inp('whatsapp', { dir: 'ltr', placeholder: '+971...' }), announcement: inp('announcement', { placeholder: 'مثال: اختبار الوحدة الأولى يوم الأحد' }) };
+  const a = { alert_phone: inp('alert_phone', { dir: 'ltr', placeholder: '+971501234567' }), callmebot_key: inp('callmebot_key', { dir: 'ltr', placeholder: 'apikey' }), auto_suspend: h('input', { type: 'checkbox', checked: st.auto_suspend }) };
+  const save = async (obj) => { if (await act(() => rpc('t_save_settings', { p_token: T.token, p: obj }), 'تم الحفظ ✅')) teacherLoad(); };
+  const oldP = h('input', { type: 'password', dir: 'ltr' }), newU = h('input', { type: 'text', dir: 'ltr', value: T.data.teacher_username }), newP = h('input', { type: 'password', dir: 'ltr' });
+  return [
+    h('div', { class: 'card' }, h('h3', {}, '🎨 المنصة'),
+      h('label', {}, 'اسم المنصة'), f.site_name, h('label', {}, 'اسم المعلم'), f.teacher_name, h('label', {}, 'رسالة الترحيب'), f.welcome,
+      h('div', { class: 'row' }, h('div', {}, h('label', {}, 'اللون'), f.color), h('div', {}, h('label', {}, 'واتساب للتواصل'), f.whatsapp)),
+      h('label', {}, 'إعلان يظهر أعلى المنصة للطلاب (اتركه فارغاً لإخفائه)'), f.announcement,
+      h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => save(Object.fromEntries(Object.entries(f).map(([k, el]) => [k, el.value]))) }, 'حفظ'))),
+    h('div', { class: 'card' }, h('h3', {}, '🚨 تنبيهات المخالفات على واتساب (مجاني)'),
+      h('ol', { class: 'small', style: 'padding-inline-start:20px' },
+        h('li', {}, 'في Supabase: Database ← Extensions ← ابحث عن ', h('b', {}, 'pg_net'), ' وفعّله (مرة واحدة).'),
+        h('li', {}, 'افتح ', h('a', { href: 'https://www.callmebot.com/blog/free-api-whatsapp-messages/', target: '_blank', rel: 'noopener' }, 'CallMeBot'), ' واتبع الخطوة الأولى لتحصل على apikey على واتساب.'),
+        h('li', {}, 'اكتب رقمك والمفتاح هنا، احفظ، ثم اضغط «رسالة تجريبية».')),
+      h('div', { class: 'row' }, h('div', {}, h('label', {}, 'رقمك مع رمز الدولة'), a.alert_phone), h('div', {}, h('label', {}, 'مفتاح CallMeBot'), a.callmebot_key)),
+      h('label', { class: 'small' }, a.auto_suspend, ' إيقاف حساب الطالب تلقائياً عند المخالفة الثانية'),
+      h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => save({ alert_phone: a.alert_phone.value, callmebot_key: a.callmebot_key.value, auto_suspend: a.auto_suspend.checked }) }, 'حفظ'),
+        h('button', { class: 'btn sec', onclick: () => act(() => rpc('t_test_alert', { p_token: T.token }), 'تم إرسال رسالة تجريبية لرقمك') }, 'رسالة تجريبية'))),
+    h('div', { class: 'card' }, h('h3', {}, '🔑 حساب المعلم'), h('p', { class: 'small muted' }, 'غيّر كلمة المرور الافتراضية قبل إرسال الملف للطلاب.'),
+      h('label', {}, 'كلمة المرور الحالية'), oldP, h('div', { class: 'row' }, h('div', {}, h('label', {}, 'اسم المستخدم'), newU), h('div', {}, h('label', {}, 'كلمة المرور الجديدة (8 أحرف على الأقل)'), newP)),
+      h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: async () => { if (await act(() => rpc('t_change_login', { p_token: T.token, p_old: oldP.value, p_username: newU.value, p_new: newP.value }), 'تم تغيير بيانات المعلم ✅')) teacherLoad(); } }, 'حفظ'))),
+  ];
+}
+
+// ═════════ البدء ═════════
+(async () => {
+  try { SITE = { ...SITE, ...(await rpc('public_settings')) }; } catch { /* نكمل بالقيم الافتراضية */ }
+  try {
+    if (T.token) return await teacherLoad();
+    if (S.token) return await studentLoad();
+  } catch (e) { return loginScreen(e.message); }
+  loginScreen();
+})();
+</script>
+</body>
+</html>
